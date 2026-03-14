@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#ffe6e6;
+font-family:Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.container{
+display:flex;
+align-items:center;
+gap:80px;
+}
+
+.happy span{
+font-family:'Luckiest Guy', cursive;
+font-size:70px;
+color:#ff3366;
+opacity:0;
+display:inline-block;
+animation:letter 0.8s forwards;
+}
+
+.happy span:nth-child(1){animation-delay:0.5s;}
+.happy span:nth-child(2){animation-delay:1s;}
+.happy span:nth-child(3){animation-delay:1.5s;}
+.happy span:nth-child(4){animation-delay:2s;}
+.happy span:nth-child(5){animation-delay:2.5s;}
+.happy span:nth-child(7){animation-delay:3s;}
+.happy span:nth-child(8){animation-delay:3.5s;}
+.happy span:nth-child(9){animation-delay:4s;}
+.happy span:nth-child(10){animation-delay:4.5s;}
+.happy span:nth-child(11){animation-delay:5s;}
+.happy span:nth-child(12){animation-delay:5.5s;}
+.happy span:nth-child(13){animation-delay:6s;}
+.happy span:nth-child(14){animation-delay:6.5s;}
+
+@keyframes letter{
+0%{transform:translateY(40px);opacity:0;}
+100%{transform:translateY(0);opacity:1;}
+}
+
+.button{
+margin-top:20px;
+padding:10px 25px;
+background:#ff3366;
+color:white;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:18px;
+}
+
+.date{
+margin-top:10px;
+background:#ff3366;
+color:white;
+padding:6px 20px;
+border-radius:20px;
+display:inline-block;
+}
+
+.photo img{
+width:250px;
+height:250px;
+border-radius:50%;
+border:6px solid #ff3366;
+object-fit:cover;
+animation:moveUp 3s ease;
+}
+
+@keyframes moveUp{
+0%{transform:translateY(300px);opacity:0;}
+100%{transform:translateY(0);opacity:1;}
+}
+
+.name{
+text-align:center;
+margin-top:10px;
+background:#ff3366;
+color:white;
+padding:6px 20px;
+border-radius:20px;
+}
+
+.balloon{
+position:absolute;
+bottom:-120px;
+width:50px;
+height:65px;
+border-radius:50% 50% 45% 45%;
+animation:float 8s linear infinite;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:50px;
+background:#555;
+left:50%;
+top:65px;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(15);opacity:0;}
+}
+
+.envelope{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+display:none;
+}
+
+.mail{
+width:320px;
+height:220px;
+background:#ff4d6d;
+position:relative;
+border-radius:5px;
+}
+
+.flap{
+width:0;
+height:0;
+border-left:160px solid transparent;
+border-right:160px solid transparent;
+border-bottom:100px solid #ff758f;
+position:absolute;
+top:-100px;
+left:0;
+transform-origin:bottom;
+transition:1s;
+}
+
+.letter{
+width:280px;
+height:180px;
+background:white;
+position:absolute;
+top:20px;
+left:20px;
+padding:10px;
+box-sizing:border-box;
+transform:translateY(60px);
+transition:1s;
+border-radius:5px;
+overflow:auto;
+}
+
+.open .flap{transform:rotateX(180deg);}
+.open .letter{transform:translateY(-60px);}
+
+.closeBtn{
+margin-top:10px;
+background:#ff3366;
+padding:8px 20px;
+border:none;
+color:white;
+border-radius:20px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<div>
+
+<div class="happy">
+
+<span>H</span>
+<span>A</span>
+<span>P</span>
+<span>P</span>
+<span>Y</span>
+
+<br>
+
+<span>B</span>
+<span>I</span>
+<span>R</span>
+<span>T</span>
+<span>H</span>
+<span>D</span>
+<span>A</span>
+<span>Y</span>
+
+</div>
+
+<button class="button" onclick="openLetter(); playSong()">Click here darling ❤️</button>
+
+<p class="date">15 March 🎂</p>
+
+</div>
+
+<div class="photo">
+
+<img src="photo.jpg.jpeg">
+
+<div class="name">Anurag mishra</div>
+
+</div>
+
+</div>
+
+<div class="envelope" id="envelope">
+
+<div class="mail" id="mail">
+
+<div class="flap"></div>
+
+<div class="letter">
+
+<h3>To Pritam ❤️</h3>
+
+<p id="message"></p>
+
+<button class="closeBtn" onclick="closeLetter()">Close</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function playSong(){
+document.getElementById("music").play();
+}
+
+function openLetter(){
+document.getElementById("envelope").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("mail").classList.add("open");
+typeMessage();
+},200)
+}
+
+function closeLetter(){
+document.getElementById("envelope").style.display="none";
+document.getElementById("mail").classList.remove("open");
+}
+
+let text=`happy birthday darling!
+aap apne life me hamesha khush rahe...
+duniya ki saari khushiyaan aapko mile
+aapko wo saari chize mile jo aap deserve karte hain...
+aapka jaldi se job ho jaye...
+aur haan aap jo kahte hain na 60 saal hi jina hain aapko
+usme 15 saal aur add kr lijiyee aur 75 saal jiya kariye...
+aur apne health ka thoda dhyan dijiye...
+waise aap achhe hain...
+sakal, surat, dimag sab me perfect hain aap
+aakhir honge kyun nahi mere sath jo rah rahe hain 😁
+aap dikhawa nahi karte
+simple rahte hain aur apne kaam pe dhyan dete hain
+i wish main aapke sath hamesha rah paati 🙃
+i love you soo much mere pritam 😚
+i miss youuuu...
+Again happy birthday to youuuu...`;
+
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,40);
+
+}
+
+}
+
+let balloons=[]
+let colors=["red","blue","yellow","pink","purple","orange"];
+
+for(let i=0;i<12;i++){
+
+let b=document.createElement("div");
+
+b.className="balloon";
+
+b.style.left=Math.random()*100+"vw";
+
+b.style.background=colors[Math.floor(Math.random()*colors.length)];
+
+b.style.animationDuration=(6+Math.random()*4)+"s";
+
+document.body.appendChild(b);
+
+balloons.push(b);
+
+}
+
+function createFirework(){
+
+let f=document.createElement("div");
+
+f.className="firework";
+
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+
+f.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+document.body.appendChild(f);
+
+setTimeout(()=>{
+f.remove();
+},1000);
+
+}
+
+setTimeout(()=>{
+
+balloons.forEach(b=>{
+b.remove();
+});
+
+setInterval(createFirework,300);
+
+},7500);
+
+</script>
+
+</body>
+</html>
